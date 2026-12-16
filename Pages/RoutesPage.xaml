@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SeerRobotControlPanel.ViewModels"
+             xmlns:styles="clr-namespace:SeerRobotControlPanel.Styles"
+             x:Class="SeerRobotControlPanel.Pages.RoutesPage"
+             x:DataType="vm:RoutesViewModel"
+             Title="Rotalar"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <styles:PanelStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- ================= Kaydırılabilir içerik ================= -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="12"
+                                 Padding="16,20,16,16"
+                                 MaximumWidthRequest="640"
+                                 HorizontalOptions="Center">
+
+                <!-- Başlık -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="4,0,4,4">
+                    <Button Text="‹ Geri" Command="{Binding GoBackCommand}"
+                            WidthRequest="90" HeightRequest="40" VerticalOptions="Center"
+                            Style="{StaticResource SoftButton}" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Rotalar" FontSize="24" FontAttributes="Bold" />
+                        <Label Text="Roboshop noktalarını sırayla birleştir" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Rota oluştur / düzenle -->
+                <Border Style="{StaticResource Card}" IsVisible="{Binding IsEditing}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding EditorTitle}" Style="{StaticResource SectionTitle}" />
+
+                        <Border Style="{StaticResource Field}">
+                            <Entry Text="{Binding EditName}" Placeholder="Rota adı"
+                                   Style="{StaticResource FieldEntry}" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Border Style="{StaticResource Field}">
+                                <Entry Text="{Binding NewPointText}"
+                                       Placeholder="Nokta ID: LM1 veya LM1, LM2, LM3"
+                                       ReturnCommand="{Binding AddPointsCommand}"
+                                       Style="{StaticResource FieldEntry}" />
+                            </Border>
+                            <Button Grid.Column="1" Text="Ekle" WidthRequest="90"
+                                    Command="{Binding AddPointsCommand}"
+                                    Style="{StaticResource PrimaryButton}" />
+                        </Grid>
+
+                        <!-- Gidiş sırası -->
+                        <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding EditPoints}">
+                            <BindableLayout.EmptyView>
+                                <Label Text="Henüz nokta yok. Roboshop'taki nokta ID'lerini gidilecek sırayla ekle."
+                                       Style="{StaticResource Caption}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PointItem">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
+                                        <Border Style="{StaticResource Pill}" Padding="0"
+                                                WidthRequest="28" HeightRequest="28" VerticalOptions="Center">
+                                            <Label Text="{Binding Number}" FontSize="12" FontAttributes="Bold"
+                                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <Label Grid.Column="1" Text="{Binding Id}" FontAttributes="Bold"
+                                               VerticalOptions="Center" />
+                                        <Button Grid.Column="2" Text="↑" Command="{Binding MoveUpCommand}"
+                                                WidthRequest="40" HeightRequest="36" Padding="0"
+                                                Style="{StaticResource SoftButton}" />
+                                        <Button Grid.Column="3" Text="↓" Command="{Binding MoveDownCommand}"
+                                                WidthRequest="40" HeightRequest="36" Padding="0"
+                                                Style="{StaticResource SoftButton}" />
+                                        <Button Grid.Column="4" Text="✕" Command="{Binding RemoveCommand}"
+                                                WidthRequest="40" HeightRequest="36" Padding="0"
+                                                TextColor="{StaticResource DangerColor}"
+                                                Style="{StaticResource SoftButton}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                            <Button Text="Kaydet" Command="{Binding SaveRouteCommand}"
+                                    Style="{StaticResource PrimaryButton}" />
+                            <Button Grid.Column="1" Text="Vazgeç" Command="{Binding CancelEditCommand}"
+                                    Style="{StaticResource SoftButton}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Kayıtlı rotalar -->
+                <Grid ColumnDefinitions="*,Auto" Padding="4,4,0,0">
+                    <Label Text="Kayıtlı rotalar" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Rota oluştur" Command="{Binding NewRouteCommand}"
+                            WidthRequest="130" HeightRequest="38" FontSize="13"
+                            Style="{StaticResource PrimaryButton}" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Routes}">
+                    <BindableLayout.EmptyView>
+                        <Border Style="{StaticResource Card}">
+                            <Label Text="Henüz rota yok. Rota oluştur ile ilk rotanı ekle."
+                                   Style="{StaticResource Caption}" />
+                        </Border>
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RouteItem">
+                            <Border Style="{StaticResource Card}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource AccentColor}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+
+                                <VerticalStackLayout Spacing="10">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="{Binding Name}" Style="{StaticResource SectionTitle}" />
+                                            <Label Text="{Binding PointsText}" LineBreakMode="WordWrap"
+                                                   Style="{StaticResource Caption}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding CountText}" VerticalOptions="Start"
+                                               Style="{StaticResource Caption}" />
+                                    </Grid>
+
+                                    <!-- Sadece seçili kartta görünür -->
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsSelected}">
+                                        <Button Text="Düzenle" Command="{Binding EditCommand}" HeightRequest="38"
+                                                Style="{StaticResource SoftButton}" />
+                                        <Button Grid.Column="1" Text="{Binding DeleteButtonText}"
+                                                Command="{Binding DeleteCommand}" HeightRequest="38"
+                                                TextColor="{StaticResource DangerColor}"
+                                                Style="{StaticResource SoftButton}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ================= Sabit çalıştırma çubuğu ================= -->
+        <Grid Grid.Row="1" Padding="16,10"
+              BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}">
+            <VerticalStackLayout Spacing="8" MaximumWidthRequest="608" HorizontalOptions="Center">
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="{Binding StatusText}" FontSize="13" LineBreakMode="WordWrap"
+                           VerticalOptions="Center" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                        <Label Text="Döngü" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                        <Switch IsToggled="{Binding LoopRoute}" OnColor="{StaticResource AccentColor}" />
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <ProgressBar Progress="{Binding Progress}" IsVisible="{Binding IsRunning}"
+                             ProgressColor="{StaticResource AccentColor}" />
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button Text="Başlat" Command="{Binding StartCommand}"
+                            Style="{StaticResource PrimaryButton}" />
+                    <Button Grid.Column="1" Text="{Binding PauseButtonText}"
+                            Command="{Binding TogglePauseCommand}" IsEnabled="{Binding IsRunning}"
+                            Style="{StaticResource SoftButton}" />
+                    <Button Grid.Column="2" Text="Durdur" Command="{Binding StopCommand}"
+                            Style="{StaticResource DangerButton}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>

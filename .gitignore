@@ -1,0 +1,7 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+github-public-preview/
+Resources/Raw/clean_area_02.json
+Resources/Raw/clean_area_02_route.json

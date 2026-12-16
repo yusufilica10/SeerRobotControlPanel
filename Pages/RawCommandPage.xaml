@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SeerRobotControlPanel.ViewModels"
+             xmlns:styles="clr-namespace:SeerRobotControlPanel.Styles"
+             x:Class="SeerRobotControlPanel.Pages.RawCommandPage"
+             x:DataType="vm:RawCommandViewModel"
+             Title="Ham komut"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <styles:PanelStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12"
+                             Padding="16,20,16,24"
+                             MaximumWidthRequest="640"
+                             HorizontalOptions="Center">
+
+            <!-- Başlık -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="4,0,4,4">
+                <Button Text="‹ Geri" Command="{Binding GoBackCommand}"
+                        WidthRequest="90" HeightRequest="40" VerticalOptions="Center"
+                        Style="{StaticResource SoftButton}" />
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="Ham komut" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="Port, API numarası ve JSON ile robota doğrudan komut gönder"
+                           Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Uyarı -->
+            <Border Style="{StaticResource Card}">
+                <Label Text="Dikkat: gönderdiğin komut robotu hareket ettirebilir, fırça ve emmeyi çalıştırabilir. Robot şarj istasyonundayken, etrafı boşken dene."
+                       LineBreakMode="WordWrap" TextColor="{StaticResource DangerColor}" FontSize="13" />
+            </Border>
+
+            <!-- Komut -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Komut" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Port" Style="{StaticResource Caption}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry Text="{Binding PortText}" Keyboard="Numeric" Placeholder="19206"
+                                       Style="{StaticResource FieldEntry}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="API numarası" Style="{StaticResource Caption}" />
+                            <Border Style="{StaticResource Field}">
+                                <Entry Text="{Binding ApiText}" Keyboard="Numeric" Placeholder="3051"
+                                       Style="{StaticResource FieldEntry}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="JSON gövde (boş bırakılabilir)" Style="{StaticResource Caption}" />
+                    <Border Style="{StaticResource Field}" HeightRequest="180" Padding="12,8">
+                        <Editor Text="{Binding Body}" AutoSize="Disabled"
+                                Style="{StaticResource FieldEditor}" />
+                    </Border>
+
+                    <Label Text="Hazır örnekler (sadece alanları doldurur, göndermez)" Style="{StaticResource Caption}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Text="WashStart" Command="{Binding FillWashStartCommand}"
+                                HeightRequest="38" Style="{StaticResource SoftButton}" />
+                        <Button Grid.Column="1" Text="WashEnd" Command="{Binding FillWashEndCommand}"
+                                HeightRequest="38" Style="{StaticResource SoftButton}" />
+                        <Button Grid.Column="2" Text="Ham durum" Command="{Binding FillAllStatusCommand}"
+                                HeightRequest="38" Style="{StaticResource SoftButton}" />
+                    </Grid>
+
+                    <Button Text="Gönder" Command="{Binding SendCommand}" Margin="0,4,0,0"
+                            Style="{StaticResource PrimaryButton}" />
+                    <Label Text="{Binding StatusText}" FontSize="13" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Cevap -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Robotun cevabı" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="Kopyala" Command="{Binding CopyResponseCommand}"
+                                HeightRequest="34" FontSize="12" Padding="14,0"
+                                Style="{StaticResource SoftButton}" />
+                    </Grid>
+                    <Border Style="{StaticResource Field}" HeightRequest="260" Padding="12,8">
+                        <Editor Text="{Binding Response}" IsReadOnly="True" AutoSize="Disabled"
+                                Placeholder="Cevap burada görünür. ret_code 0 ise robot komutu kabul etti, farklıysa err_msg sebebi yazar."
+                                Style="{StaticResource FieldEditor}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
