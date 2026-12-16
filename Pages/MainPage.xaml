@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SeerRobotControlPanel.ViewModels"
+             xmlns:styles="clr-namespace:SeerRobotControlPanel.Styles"
+             x:Class="SeerRobotControlPanel.Pages.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Operatör paneli"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F0F5F3">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <styles:PanelStyles />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Color x:Key="CardWhite">#FFFFFF</Color>
+            <Color x:Key="TextBlack">#173438</Color>
+            <Color x:Key="TextGray">#52666A</Color>
+            <Color x:Key="TextLightGray">#56686B</Color>
+            <Color x:Key="Accent">#19675B</Color>
+            <Color x:Key="AlertColor">#A33324</Color>
+            <Color x:Key="InputBg">#EDF5F2</Color>
+            <Color x:Key="InputStroke">#D9E5E1</Color>
+
+            <Style x:Key="WhiteCard" TargetType="Border">
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+                <Setter Property="Padding" Value="20" />
+                <Setter Property="BackgroundColor" Value="{StaticResource CardWhite}" />
+                <Setter Property="Stroke" Value="{StaticResource InputStroke}" />
+            </Style>
+
+            <Style x:Key="SectionH" TargetType="Label">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextBlack}" />
+            </Style>
+
+            <Style x:Key="MicroLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="0" />
+                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+            </Style>
+
+            <Style x:Key="CaptionDark" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource TextGray}" />
+            </Style>
+
+            <Style x:Key="ValueOnCard" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextBlack}" />
+            </Style>
+            <Style x:Key="InnerBox" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Stroke" Value="{StaticResource InputStroke}" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+                <Setter Property="Padding" Value="12,8" />
+            </Style>
+            <Style x:Key="LightButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                <Setter Property="TextColor" Value="{StaticResource TextBlack}" />
+                <Setter Property="BorderColor" Value="{StaticResource InputStroke}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+        </ResourceDictionary>
+            <Style x:Key="PageHeading" TargetType="Label">
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextBlack}" />
+            </Style>
+            <Style x:Key="NavigationButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource TextBlack}" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+                <Setter Property="Padding" Value="14,8" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid BackgroundColor="#173936" Padding="20,14" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Border BackgroundColor="#28504C" WidthRequest="44" HeightRequest="44"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 15">
+                <Grid WidthRequest="28" HeightRequest="30" RowDefinitions="8,22"
+                      HorizontalOptions="Center" VerticalOptions="Center">
+                    <BoxView WidthRequest="2" HeightRequest="8" Color="#A6E2D4" HorizontalOptions="Center" />
+                    <Border Grid.Row="1" BackgroundColor="#A6E2D4" StrokeThickness="0" StrokeShape="RoundRectangle 7">
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                            <Ellipse Fill="#173936" WidthRequest="4" HeightRequest="5" />
+                            <Ellipse Fill="#173936" WidthRequest="4" HeightRequest="5" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+            </Border>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label Text="SEER" FontAttributes="Bold" FontSize="11" CharacterSpacing="2" TextColor="#A6E2D4" />
+                <Label Text="Robot kontrolü" FontSize="21" FontAttributes="Bold" TextColor="White" />
+            </VerticalStackLayout>
+            <Border Grid.Column="2" VerticalOptions="Center" Padding="10,7" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16" BackgroundColor="#3B514E">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsConnected}" Value="True">
+                        <Setter Property="BackgroundColor" Value="#256456" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{Binding StatusText}" FontSize="13" FontAttributes="Bold" TextColor="White" />
+            </Border>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="184,*" RowDefinitions="*,0" SizeChanged="OnWorkspaceSizeChanged">
+            <ScrollView x:Name="NavigationScroll" BackgroundColor="#FFFFFF">
+                <FlexLayout x:Name="NavigationMenu" Direction="Column" Padding="10">
+                    <Button x:Name="HomeButton" Text="Ana sayfa" CommandParameter="0" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                    <Button x:Name="ConnectionButton" Text="Bağlantı" CommandParameter="1" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                    <Button x:Name="CleaningButton" Text="Temizlik" CommandParameter="2" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                    <Button x:Name="ScheduleButton" Text="Zamanlama" CommandParameter="3" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                    <Button x:Name="MotionButton" Text="Hareket" CommandParameter="4" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                    <Button x:Name="ServiceButton" Text="Servis" CommandParameter="5" Clicked="OnSectionClicked" Style="{StaticResource NavigationButton}" />
+                </FlexLayout>
+            </ScrollView>
+        <Grid x:Name="SectionHost" Grid.Column="1">
+            <ScrollView x:Name="HomeSection">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 26" BackgroundColor="#193D39">
+                        <Grid Padding="28,36" MinimumHeightRequest="250" IsClippedToBounds="True">
+                            <Grid WidthRequest="182" HeightRequest="168" RowDefinitions="32,*" Opacity="0.18"
+                                  HorizontalOptions="End" VerticalOptions="Center" InputTransparent="True">
+                                <BoxView WidthRequest="9" Color="#ABDFD3" HorizontalOptions="Center" />
+                                <Border Grid.Row="1" BackgroundColor="#ABDFD3" StrokeThickness="0" StrokeShape="RoundRectangle 44">
+                                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="36">
+                                        <Ellipse Fill="#193D39" WidthRequest="23" HeightRequest="27" />
+                                        <Ellipse Fill="#193D39" WidthRequest="23" HeightRequest="27" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Label Text="SORA ROBOTİK" TextColor="#AFDFD3" CharacterSpacing="2" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="Robot kontrol paneli" TextColor="White" FontSize="31" FontAttributes="Bold"
+                                       SemanticProperties.HeadingLevel="Level1" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="Robot bağlantısı" CommandParameter="1" Clicked="OnSectionClicked" Style="{StaticResource LightButton}" />
+                        <Button Grid.Column="1" Text="Temizlik paneli" CommandParameter="2" Clicked="OnSectionClicked" Style="{StaticResource LightButton}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView x:Name="ConnectionSection" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Label Text="Bağlantı" Style="{StaticResource PageHeading}" SemanticProperties.HeadingLevel="Level1" />
+                    <Border Style="{StaticResource WhiteCard}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Robot bağlantısı" Style="{StaticResource SectionH}"/>
+                            <Label Text="Robotun IP adresi" Style="{StaticResource CaptionDark}"/>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource InnerBox}">
+                                    <Entry Text="{Binding IpAddress, Mode=TwoWay}" Placeholder="Robot IP adresi"
+                                        Style="{StaticResource FieldEntry}" TextColor="{StaticResource TextBlack}" PlaceholderColor="{StaticResource TextLightGray}" />
+                                </Border>
+                                <Button Grid.Column="1" Text="{Binding ConnectButtonText}" Command="{Binding ToggleConnectionCommand}"
+                                    Padding="14,0" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" />
+                            </Grid>
+                            <Label Text="{Binding ConnectionHint}" Style="{StaticResource CaptionDark}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView x:Name="CleaningSection" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Label Text="Temizlik" Style="{StaticResource PageHeading}" SemanticProperties.HeadingLevel="Level1" />
+                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14" SizeChanged="OnPairSizeChanged">
+                        <Border Style="{StaticResource WhiteCard}">
+                            <VerticalStackLayout Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Batarya" Style="{StaticResource MicroLabel}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding BatteryText}" FontSize="22" Style="{StaticResource ValueOnCard}" />
+                                </Grid>
+                                <ProgressBar Progress="{Binding BatteryLevel}" ProgressColor="{StaticResource Accent}">
+                                    <ProgressBar.Triggers>
+                                        <DataTrigger TargetType="ProgressBar" Binding="{Binding IsBatteryLow}" Value="True">
+                                            <Setter Property="ProgressColor" Value="{StaticResource AlertColor}" />
+                                        </DataTrigger>
+                                    </ProgressBar.Triggers>
+                                </ProgressBar>
+
+                                <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,4" />
+
+                                <Label Text="Konum" Style="{StaticResource MicroLabel}" />
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                    <Border Style="{StaticResource InnerBox}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="x (m)" FontSize="10" TextColor="{StaticResource TextGray}" />
+                                            <Label Text="{Binding PoseX}" FontSize="16" Style="{StaticResource ValueOnCard}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource InnerBox}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="y (m)" FontSize="10" TextColor="{StaticResource TextGray}" />
+                                            <Label Text="{Binding PoseY}" FontSize="16" Style="{StaticResource ValueOnCard}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource InnerBox}">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="Açı (°)" FontSize="10" TextColor="{StaticResource TextGray}" />
+                                            <Label Text="{Binding PoseAngle}" FontSize="16" Style="{StaticResource ValueOnCard}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Row="1" Style="{StaticResource WhiteCard}">
+                            <VerticalStackLayout Spacing="14">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Su tankları" Style="{StaticResource MicroLabel}" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" StrokeThickness="0" BackgroundColor="Transparent">
+                                        <Ellipse WidthRequest="18" HeightRequest="18" Fill="{StaticResource Accent}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="72,*,64" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="16">
+                                    <Label Text="Temiz su" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <ProgressBar Grid.Column="1" Progress="{Binding CleanWaterLevel}" ProgressColor="{StaticResource Accent}" VerticalOptions="Center">
+                                        <ProgressBar.Triggers>
+                                            <DataTrigger TargetType="ProgressBar" Binding="{Binding IsCleanWaterLow}" Value="True">
+                                                <Setter Property="ProgressColor" Value="{StaticResource AlertColor}" />
+                                            </DataTrigger>
+                                        </ProgressBar.Triggers>
+                                    </ProgressBar>
+                                    <Label Grid.Column="2" Text="{Binding CleanWaterText}" Style="{StaticResource ValueOnCard}" HorizontalTextAlignment="End" VerticalOptions="Center" />
+
+                                    <Label Grid.Row="1" Text="Kirli su" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <ProgressBar Grid.Row="1" Grid.Column="1" Progress="{Binding DirtyWaterLevel}" ProgressColor="{StaticResource TextGray}" VerticalOptions="Center">
+                                        <ProgressBar.Triggers>
+                                            <DataTrigger TargetType="ProgressBar" Binding="{Binding IsDirtyWaterFull}" Value="True">
+                                                <Setter Property="ProgressColor" Value="{StaticResource AlertColor}" />
+                                            </DataTrigger>
+                                        </ProgressBar.Triggers>
+                                    </ProgressBar>
+                                    <Label Grid.Row="1" Grid.Column="2" Text="{Binding DirtyWaterText}" Style="{StaticResource ValueOnCard}" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                                </Grid>
+                                <Label Text="{Binding TankHint}" IsVisible="{Binding HasTankHint}" LineBreakMode="WordWrap" Style="{StaticResource CaptionDark}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14" SizeChanged="OnPairSizeChanged">
+                        <Border IsEnabled="{Binding IsConnected}" Style="{StaticResource WhiteCard}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="Temizlik" Style="{StaticResource SectionH}" />
+
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,4,0,8">
+                                    <Button Text="Hafif" Command="{Binding Cleaning.PresetLightCommand}" HeightRequest="42" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="1" Text="Standart" Command="{Binding Cleaning.PresetStandardCommand}" HeightRequest="42" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="2" Text="Yoğun" Command="{Binding Cleaning.PresetHeavyCommand}" HeightRequest="42" Style="{StaticResource LightButton}" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                    <Label Text="Fırça gücü (0-100)" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" TextColor="{StaticResource Accent}" FontAttributes="Bold" Text="{Binding Cleaning.BrushPower, StringFormat='{0:F0}'}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="100" Value="{Binding Cleaning.BrushPower}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                    <Label Text="Emme gücü (0-100)" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" TextColor="{StaticResource Accent}" FontAttributes="Bold" Text="{Binding Cleaning.SuckPower, StringFormat='{0:F0}'}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="100" Value="{Binding Cleaning.SuckPower}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                    <Label Text="Su gücü (0-100)" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" TextColor="{StaticResource Accent}" FontAttributes="Bold" Text="{Binding Cleaning.JetPower, StringFormat='{0:F0}'}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="100" Value="{Binding Cleaning.JetPower}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                    <Label Text="Fırça yüksekliği (44-80)" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" TextColor="{StaticResource Accent}" FontAttributes="Bold" Text="{Binding Cleaning.PushRodLength, StringFormat='{0:F0}'}" />
+                                </Grid>
+                                <Slider Minimum="44" Maximum="80" Value="{Binding Cleaning.PushRodLength}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,10,0,0">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="Hıza göre otomatik güç" FontAttributes="Bold" TextColor="{StaticResource TextBlack}" />
+                                        <Label Text="Açıkken robot yürürken güçler hıza göre ayarlanır. Kapalıyken senin güçlerin sabit kalır." LineBreakMode="WordWrap" Style="{StaticResource CaptionDark}" />
+                                    </VerticalStackLayout>
+                                    <Switch Grid.Column="1" IsToggled="{Binding Cleaning.AutoAdjust}" OnColor="{StaticResource Accent}" ThumbColor="White" VerticalOptions="Center" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,12,0,0">
+                                    <Button Text="Temizliği başlat" Command="{Binding Cleaning.StartWashCommand}" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" HeightRequest="46" />
+                                    <Button Grid.Column="1" Text="Temizliği bitir" Command="{Binding Cleaning.EndWashCommand}" Style="{StaticResource LightButton}" HeightRequest="46" />
+                                </Grid>
+
+                                <Label Text="{Binding Cleaning.StatusText}" FontSize="13" LineBreakMode="WordWrap" TextColor="{StaticResource TextGray}" Margin="0,6,0,0" />
+                                <Label Text="{Binding VacuumStateText}" Style="{StaticResource CaptionDark}" />
+                                <Label Text="{Binding WaterStateText}" Style="{StaticResource CaptionDark}" />
+                                <Label Text="{Binding ScriptText, StringFormat='Script: {0}'}" Style="{StaticResource CaptionDark}" />
+
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                                    <Button Text="Toz başlat" Command="{Binding Cleaning.DustStartCommand}" HeightRequest="40" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="1" Text="Toz bitir" Command="{Binding Cleaning.DustEndCommand}" HeightRequest="40" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="2" Text="Su ekle" Command="{Binding Cleaning.AddWaterCommand}" HeightRequest="40" Style="{StaticResource LightButton}" />
+                                </Grid>
+                                <Label Text="Su ekle sadece şarj istasyonundayken çalışır (temiz su doldurur, kirli suyu boşaltır)." LineBreakMode="WordWrap" Style="{StaticResource CaptionDark}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Row="1" Style="{StaticResource WhiteCard}" IsEnabled="{Binding IsConnected}">
+                            <VerticalStackLayout Spacing="12">
+                                <Label Text="Alan turu" Style="{StaticResource SectionH}"/>
+                                <Label Text="Temizlik sırasında alanı gezdirmek için iki başlatma düğmesini kullanın." Style="{StaticResource CaptionDark}"/>
+                                <Grid ColumnDefinitions="*,92" ColumnSpacing="10">
+                                    <Label Text="Gezilecek alan" Style="{StaticResource CaptionDark}" />
+                                    <Label Grid.Column="1" Text="Tur sayısı" Style="{StaticResource CaptionDark}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,92" ColumnSpacing="10">
+                                    <Border Style="{StaticResource InnerBox}">
+                                        <Picker Title="Alan seç" ItemsSource="{Binding AvailableAreas}" SelectedItem="{Binding SelectedArea}" TextColor="{StaticResource TextBlack}" TitleColor="{StaticResource TextGray}" />
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource InnerBox}">
+                                        <Entry SemanticProperties.Description="Tur sayısı" Text="{Binding LapCount}" Keyboard="Numeric" Placeholder="Tur" HorizontalTextAlignment="Center" TextColor="{StaticResource TextBlack}" BackgroundColor="Transparent" />
+                                    </Border>
+                                </Grid>
+                                <Button Text="Turu şimdi başlat" Command="{Binding StartAreaCleaningCommand}" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" HeightRequest="50" FontSize="16" />
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Button Text="Duraklat" IsEnabled="{Binding IsAreaTourRunning}" Command="{Binding PauseAreaTourCommand}" Style="{StaticResource LightButton}" HeightRequest="42" />
+                                    <Button Grid.Column="1" Text="Devam et" IsEnabled="{Binding IsAreaTourPaused}" Command="{Binding ResumeAreaTourCommand}" Style="{StaticResource LightButton}" HeightRequest="42" />
+                                </Grid>
+                                <Label Text="{Binding NavigationPauseText}" Style="{StaticResource CaptionDark}" />
+                                <Button Text="Turu veya beklemeyi durdur" Command="{Binding StopAreaCleaningCommand}" BackgroundColor="{StaticResource AlertColor}" TextColor="White" FontAttributes="Bold" HeightRequest="50" CornerRadius="17" />
+                                <Label Text="{Binding AreaTaskStatus}" LineBreakMode="WordWrap" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextBlack}" />
+                                <Label Text="{Binding SafetyStatus}" Style="{StaticResource CaptionDark}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Border Style="{StaticResource WhiteCard}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Canlı alan haritası" TextColor="{StaticResource Accent}" FontAttributes="Bold" FontSize="16" />
+                            <Border Stroke="#2C2C2E" StrokeThickness="2" StrokeShape="RoundRectangle 16" Padding="2" BackgroundColor="#101C27">
+                                <GraphicsView x:Name="LiveMapView" HeightRequest="360" BackgroundColor="#101C27" />
+                            </Border>
+
+                            <Label Text="{Binding AreaMapStatus}" Style="{StaticResource CaptionDark}" />
+                            <ProgressBar Progress="{Binding MapProgressFraction}" ProgressColor="{StaticResource Accent}" />
+                            <Label Text="{Binding MapProgress}" Style="{StaticResource ValueOnCard}" />
+                            <Label Text="Gri: harita yolu · Turkuaz: tamamlanan hedefler · Sarı: canlı robot pozisyonu. İlerleme, hedef sayısına göredir." Style="{StaticResource CaptionDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource WhiteCard}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="Kayıtlı rotalar" Style="{StaticResource SectionH}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="Rotaları aç" Command="{Binding OpenRoutesCommand}" Style="{StaticResource LightButton}" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource WhiteCard}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Canlı robot durumu" TextColor="{StaticResource Accent}" FontSize="15" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="{Binding LastTelemetry, StringFormat='Son veri: {0}'}" Style="{StaticResource CaptionDark}" />
+                            </Grid>
+                            <Label Text="{Binding TelemetryState}" Style="{StaticResource ValueOnCard}" FontSize="16" />
+                            <Label Text="{Binding MotorStatus}" FontSize="13" TextColor="{StaticResource TextGray}" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding ScriptText, StringFormat='Script: {0}'}" Style="{StaticResource CaptionDark}" />
+
+                            <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,4" />
+
+                            <Label Text="Güvenlik" TextColor="{StaticResource Accent}" FontSize="14" FontAttributes="Bold" />
+                            <Border BackgroundColor="{StaticResource InputBg}" Stroke="{StaticResource InputStroke}" StrokeThickness="1" Padding="14" StrokeShape="RoundRectangle 12">
+                                <Label Text="{Binding SafetyStatus}" TextColor="{StaticResource TextBlack}" FontSize="13" LineBreakMode="WordWrap" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView x:Name="ScheduleSection" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Label Text="Zamanlama" Style="{StaticResource PageHeading}" SemanticProperties.HeadingLevel="Level1" />
+                    <Border Style="{StaticResource WhiteCard}" IsEnabled="{Binding IsConnected}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Başlangıç planı" Style="{StaticResource SectionH}"/>
+                            <Label Text="{Binding SelectedArea, StringFormat='Seçili alan · {0}'}" Style="{StaticResource ValueOnCard}"/>
+                            <Label Text="Plan, Temizlik sayfasında seçtiğiniz alanı ve tur sayısını kullanır." Style="{StaticResource CaptionDark}"/>
+                            <Label Text="Gecikmeli başlatma" TextColor="{StaticResource Accent}" FontAttributes="Bold" FontSize="12" />
+                            <Label Text="Kaç dakika sonra başlasın?" Style="{StaticResource CaptionDark}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource InnerBox}">
+                                    <Entry Text="{Binding AreaDelayMinutes}" Keyboard="Numeric" Placeholder="Örn. 15" TextColor="{StaticResource TextBlack}" PlaceholderColor="{StaticResource TextGray}" />
+                                </Border>
+                                <Button Grid.Column="1" Text="Zamanlayıcıyı Başlat" Command="{Binding StartAreaAfterDelayCommand}" Style="{StaticResource LightButton}" />
+                            </Grid>
+                            <Label Text="{Binding DelayInfo}" Style="{StaticResource CaptionDark}" LineBreakMode="WordWrap" />
+
+                            <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,4" />
+
+                            <Label Text="Saatli başlatma" TextColor="{StaticResource Accent}" FontAttributes="Bold" FontSize="12" />
+                            <Label Text="Her gün çalışmasını istediğin saati seç" Style="{StaticResource CaptionDark}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Border Style="{StaticResource InnerBox}">
+                                    <TimePicker Time="{Binding DailyStartTime}" Format="HH:mm" HorizontalOptions="Fill" MinimumWidthRequest="80"
+                                        FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Accent}" BackgroundColor="Transparent" />
+                                </Border>
+                                <Button Grid.Column="1" Text="Günlük Planı Aç / Kapat" Command="{Binding ToggleDailyScheduleCommand}" Style="{StaticResource LightButton}" />
+                            </Grid>
+
+                            <Label Text="{Binding DailyInfo}" LineBreakMode="WordWrap" Style="{StaticResource CaptionDark}" />
+
+                            <Label Text="Çalışma günleri" TextColor="{StaticResource Accent}" FontAttributes="Bold" FontSize="12" />
+
+                            <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start">
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Monday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Pzt" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Tuesday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Sal" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Wednesday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Çar" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Thursday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Per" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Friday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Cum" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Saturday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Cmt" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Margin="0,0,15,8">
+                                    <CheckBox IsChecked="{Binding Sunday}" Color="{StaticResource Accent}" />
+                                    <Label Text="Paz" VerticalTextAlignment="Center" TextColor="{StaticResource TextBlack}" />
+                                </HorizontalStackLayout>
+                            </FlexLayout>
+
+                            <Button Text="Haftalık Günleri Kaydet" Command="{Binding SaveWeekDaysCommand}" Style="{StaticResource LightButton}" Margin="0,4,0,8" />
+                            <Label Text="{Binding EnhancedInfo}" Style="{StaticResource CaptionDark}" />
+                            <Button Text="Turu veya beklemeyi durdur" Command="{Binding StopAreaCleaningCommand}" BackgroundColor="{StaticResource AlertColor}" TextColor="White" FontAttributes="Bold" HeightRequest="50" CornerRadius="17" />
+                            <Label Text="Günlük plan uygulama açıkken çalışır. Robot rotası ve güvenlik kontrolleri ayrıca doğrulanmalıdır." Style="{StaticResource CaptionDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView x:Name="MotionSection" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Label Text="Hareket" Style="{StaticResource PageHeading}" SemanticProperties.HeadingLevel="Level1" />
+                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14" SizeChanged="OnPairSizeChanged">
+                        <Border IsEnabled="{Binding IsConnected}" Style="{StaticResource WhiteCard}">
+                            <VerticalStackLayout Spacing="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Noktaya git" Style="{StaticResource MicroLabel}" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" WidthRequest="20" HeightRequest="20" StrokeThickness="0" BackgroundColor="Transparent">
+                                        <Ellipse WidthRequest="14" HeightRequest="14" Fill="{StaticResource Accent}" />
+                                    </Border>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Border Style="{StaticResource InnerBox}">
+                                        <Entry Text="{Binding TargetId}" Placeholder="Hedef nokta ID, ör. LM2" TextColor="{StaticResource TextBlack}" PlaceholderColor="{StaticResource TextLightGray}" />
+                                    </Border>
+                                    <Button Grid.Column="1" Text="Git" Command="{Binding GoToCommand}" WidthRequest="110" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                                    <Button Text="Duraklat" Command="{Binding PauseCommand}" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="1" Text="Devam" Command="{Binding ResumeCommand}" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Column="2" Text="Görevi iptal" Command="{Binding CancelCommand}" BackgroundColor="Transparent" TextColor="{StaticResource Accent}" BorderColor="{StaticResource Accent}" BorderWidth="1.5" CornerRadius="17" FontSize="13" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Row="1" IsEnabled="{Binding IsConnected}" Style="{StaticResource WhiteCard}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="Elle hareket" Style="{StaticResource MicroLabel}" />
+
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                                    <Label Text="Mesafe" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Style="{StaticResource ValueOnCard}" Text="{Binding Distance, StringFormat='{0:F2} m'}" />
+                                </Grid>
+                                <Slider Minimum="0.05" Maximum="5" Value="{Binding Distance}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Hız" Style="{StaticResource CaptionDark}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Style="{StaticResource ValueOnCard}" Text="{Binding Speed, StringFormat='{0:F2} m/s'}" />
+                                </Grid>
+                                <Slider Minimum="0.05" Maximum="0.5" Value="{Binding Speed}" MinimumTrackColor="{StaticResource Accent}" ThumbColor="{StaticResource Accent}" />
+
+                                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8" Margin="0,10,0,0">
+                                    <Button Grid.Row="0" Grid.Column="0" Text="↺ Sola 15°" Command="{Binding RotateLeftCommand}" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Row="0" Grid.Column="1" Text="▲ İleri" Command="{Binding MoveForwardCommand}" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" />
+                                    <Button Grid.Row="0" Grid.Column="2" Text="↻ Sağa 15°" Command="{Binding RotateRightCommand}" Style="{StaticResource LightButton}" />
+                                    <Button Grid.Row="1" Grid.Column="1" Text="▼ Geri" Command="{Binding MoveBackwardCommand}" BackgroundColor="{StaticResource Accent}" TextColor="White" FontAttributes="Bold" CornerRadius="17" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView x:Name="ServiceSection" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="1200" HorizontalOptions="Fill">
+                    <Label Text="Servis" Style="{StaticResource PageHeading}" SemanticProperties.HeadingLevel="Level1" />
+                            <Border IsEnabled="{Binding IsConnected}" Style="{StaticResource WhiteCard}">
+                                <VerticalStackLayout Spacing="12">
+                                    <Label Text="Komut teşhisi" TextColor="{StaticResource Accent}" FontSize="16" FontAttributes="Bold" />
+                                    <Label Text="Komut API numarası, yanıt süresi ve hatalar. Sık durum sorguları filtrelenir." Style="{StaticResource CaptionDark}" />
+
+                                    <Border Style="{StaticResource InnerBox}" Padding="0">
+                                        <CollectionView ItemsSource="{Binding ApiDiagnostics}" HeightRequest="180">
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <Label Text="{Binding .}" FontSize="12" LineBreakMode="WordWrap" Padding="10,8" TextColor="{StaticResource TextBlack}" />
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+                                    </Border>
+
+                                    <Button Text="Teşhis Kayıtlarını Temizle" Command="{Binding ClearApiDiagnosticsCommand}" Style="{StaticResource LightButton}" />
+
+                                    <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,4" />
+
+                                    <Label Text="Tur raporları" TextColor="{StaticResource Accent}" FontSize="16" FontAttributes="Bold" />
+                                    <Button Text="CSV Raporunu Hazırla" Command="{Binding ExportTourReportsCommand}" Style="{StaticResource LightButton}" />
+                                    <Label Text="{Binding ReportInfo}" LineBreakMode="WordWrap" Style="{StaticResource CaptionDark}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource WhiteCard}" IsEnabled="{Binding IsConnected}"><VerticalStackLayout Spacing="10"><Label Text="Servis komutları" Style="{StaticResource SectionH}"/>
+                    <Button Text="Ham komut gönder (gelişmiş)" Command="{Binding OpenRawCommandCommand}" BackgroundColor="Transparent" FontSize="12" HeightRequest="32" HorizontalOptions="Start" Padding="0" TextColor="{StaticResource TextLightGray}" />
+                    <Button Text="Ham durumu kopyala" Command="{Binding DumpRawStatusCommand}" BackgroundColor="Transparent" FontSize="12" HeightRequest="32" HorizontalOptions="Start" Padding="0" TextColor="{StaticResource TextLightGray}" />
+                </VerticalStackLayout>
+            </Border>
+                    <Border Style="{StaticResource WhiteCard}">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="İşlem kaydı" Style="{StaticResource MicroLabel}" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="Temizle" Command="{Binding ClearLogCommand}" BackgroundColor="Transparent" FontSize="12" HeightRequest="32" Padding="8,0" TextColor="{StaticResource TextGray}" />
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding LogEntries}">
+                                <BindableLayout.EmptyView>
+                                    <Label Text="Henüz kayıt yok. Robota bağlanınca işlemler burada görünür." Style="{StaticResource CaptionDark}" />
+                                </BindableLayout.EmptyView>
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Label Text="{Binding .}" FontSize="12" LineBreakMode="WordWrap" TextColor="{StaticResource TextGray}" />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+        </Grid>
+        <Grid Grid.Row="2" BackgroundColor="White" Padding="16,8">
+            <Button Text="ACİL DUR" Command="{Binding EmergencyStopCommand}" BackgroundColor="#B62334"
+                    TextColor="White" FontAttributes="Bold" FontSize="18" HeightRequest="52" CornerRadius="17"
+                    MaximumWidthRequest="1128" />
+        </Grid>
+    </Grid>
+</ContentPage>
+
